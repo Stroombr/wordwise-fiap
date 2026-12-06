@@ -61,7 +61,7 @@ Build de produção: `npm run build` (saída em `dist/`) e `npm run preview`.
 
 ## Web Vitals (Lighthouse)
 
-Relatório HTML gerado na versão desktop: [web/docs/lighthouse-report.html](web/docs/lighthouse-report.html). Medido no PageSpeed Insights (Lighthouse, modo celular) em https://wordwise-fiap.vercel.app.
+Medido no PageSpeed Insights (Lighthouse, modo celular) em https://wordwise-fiap.vercel.app. Relatório HTML completo, gerado na versão desktop: [web/docs/lighthouse-report.html](web/docs/lighthouse-report.html).
 
 | Métrica | Resultado | O que significa |
 |---|---|---|
@@ -69,7 +69,7 @@ Relatório HTML gerado na versão desktop: [web/docs/lighthouse-report.html](web
 | **FCP** – First Contentful Paint | 0,8 s | Tempo até o primeiro texto ou imagem aparecer. |
 | **LCP** – Largest Contentful Paint | 0,8 s | Tempo até o maior elemento visível carregar. Bom: ≤ 2,5 s. |
 | **TBT** – Total Blocking Time | 0 ms | Quanto tempo o JavaScript travou a página; indica a responsividade (substitui o FID em laboratório). |
-| **CLS**| 0,009 | Quanto o layout "pula" durante o carregamento. Bom: ≤ 0,1. |
+| **CLS** – Cumulative Layout Shift | 0 | Quanto o layout "pula" durante o carregamento. Bom: ≤ 0,1. |
 | **Speed Index** | 0,8 s | Rapidez com que o conteúdo é preenchido visualmente. |
 | **Acessibilidade** | 100 | Contraste, rótulos, navegação por teclado, etc. |
 | **Boas práticas** | 100 | HTTPS, erros no console, APIs seguras. |
