@@ -61,16 +61,16 @@ Build de produção: `npm run build` (saída em `dist/`) e `npm run preview`.
 
 ## Web Vitals (Lighthouse)
 
-Relatório completo: [web/docs/lighthouse-report.html](web/docs/lighthouse-report.html). Medido em https://wordwise-fiap.vercel.app com o preset desktop.
+Relatório HTML gerado na versão desktop: [web/docs/lighthouse-report.html](web/docs/lighthouse-report.html). Medido no PageSpeed Insights (Lighthouse, modo celular) em https://wordwise-fiap.vercel.app.
 
 | Métrica | Resultado | O que significa |
 |---|---|---|
 | **Performance** | 100 | Nota geral de velocidade de carregamento e resposta. |
-| **FCP** – First Contentful Paint | 0,6 s | Tempo até o primeiro texto ou imagem aparecer. |
-| **LCP** – Largest Contentful Paint | 0,6 s | Tempo até o maior elemento visível carregar. Bom: ≤ 2,5 s. |
+| **FCP** – First Contentful Paint | 0,8 s | Tempo até o primeiro texto ou imagem aparecer. |
+| **LCP** – Largest Contentful Paint | 0,8 s | Tempo até o maior elemento visível carregar. Bom: ≤ 2,5 s. |
 | **TBT** – Total Blocking Time | 0 ms | Quanto tempo o JavaScript travou a página; indica a responsividade (substitui o FID em laboratório). |
 | **CLS**| 0,009 | Quanto o layout "pula" durante o carregamento. Bom: ≤ 0,1. |
-| **Speed Index** | 0,9 s | Rapidez com que o conteúdo é preenchido visualmente. |
+| **Speed Index** | 0,8 s | Rapidez com que o conteúdo é preenchido visualmente. |
 | **Acessibilidade** | 100 | Contraste, rótulos, navegação por teclado, etc. |
 | **Boas práticas** | 100 | HTTPS, erros no console, APIs seguras. |
 | **SEO** | 100 | Meta tags, título, rastreabilidade. |
