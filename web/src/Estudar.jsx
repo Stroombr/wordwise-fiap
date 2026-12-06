@@ -18,8 +18,8 @@ export default function Estudar({ palavras, situacao, mensagemErro, aoRecarregar
       <div>
         <input
           type="search"
-          aria-label="Buscar palavra"
-          placeholder="Buscar palavra"
+          aria-label="Filtrar palavras da lista"
+          placeholder="Filtrar esta lista"
           value={busca}
           onChange={(e) => setBusca(e.target.value)}
           className="mb-2 w-full border-2 border-white/25 bg-grafite px-3 py-2 text-white placeholder:text-white/50 focus:border-rosa focus:outline-none"
@@ -31,7 +31,13 @@ export default function Estudar({ palavras, situacao, mensagemErro, aoRecarregar
           </p>
         )}
         {situacao === 'ok' && visiveis.length === 0 && (
-          <p className="py-3 text-white/70">Nenhuma palavra encontrada para “{busca}”. Tente outro termo.</p>
+          <div className="py-3 text-white/70">
+            <p>A busca filtra só as palavras desta lista, e nenhuma tem “{busca}”.</p>
+            <button onClick={() => setBusca('')} className="mt-2 underline decoration-rosa decoration-2 underline-offset-4 hover:text-white">
+              Limpar busca
+            </button>
+            <p className="mt-2">Para ver outras palavras, use o botão Novas palavras.</p>
+          </div>
         )}
 
         <ul>

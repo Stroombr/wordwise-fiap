@@ -112,6 +112,7 @@ export default function App() {
         <div role="tabpanel">
           {aba === 'estudar' && (
             <Estudar
+              key={palavras.map((p) => p.word).join()}
               palavras={palavras}
               situacao={situacao}
               mensagemErro={mensagemErro}
@@ -120,7 +121,7 @@ export default function App() {
               aoAlternarSalva={alternarSalva}
             />
           )}
-          {/* O key reinicia o quiz quando chega um lote novo de palavras */}
+          {/* O key reinicia a busca (Estudar) e o quiz quando chega um lote novo de palavras */}
           {aba === 'quiz' && <Quiz key={palavras.map((p) => p.word).join()} palavras={palavras} aoResponder={registrarResposta} />}
           {aba === 'salvas' && <Salvas salvas={salvas} aoRemover={alternarSalva} />}
         </div>
