@@ -62,19 +62,21 @@ Build de produção: `npm run build` (saída em `dist/`) e `npm run preview`.
 
 ## Web Vitals (Lighthouse)
 
-Relatório completo: [web/docs/lighthouse-report.html](web/docs/lighthouse-report.html). Medição feita no build de produção local (modo desktop padrão do CLI); refaça na URL publicada e substitua o print abaixo.
+Relatório completo: [web/docs/lighthouse-report.html](web/docs/lighthouse-report.html). Medição feita no build de produção local (preset desktop); refaça na URL publicada e substitua o print abaixo.
 
 | Métrica | Resultado | O que significa |
 |---|---|---|
-| **Performance** | 99 | Nota geral de velocidade de carregamento e resposta. |
-| **FCP** – First Contentful Paint | 0,8 s | Tempo até o primeiro texto ou imagem aparecer. |
-| **LCP** – Largest Contentful Paint | 0,8 s | Tempo até o maior elemento visível carregar. Bom: ≤ 2,5 s. |
+| **Performance** | 82 | Nota geral de velocidade de carregamento e resposta. |
+| **FCP** – First Contentful Paint | 0,5 s | Tempo até o primeiro texto ou imagem aparecer. |
+| **LCP** – Largest Contentful Paint | 3,2 s | Tempo até o maior elemento visível carregar (aqui, a palavra grande, que depende da resposta da API). Bom: ≤ 2,5 s. |
 | **TBT** – Total Blocking Time | 0 ms | Quanto tempo o JavaScript travou a página; indica a responsividade (substitui o FID em laboratório). |
 | **CLS** – Cumulative Layout Shift | 0 | Quanto o layout "pula" durante o carregamento. Bom: ≤ 0,1. |
-| **Speed Index** | 3,5 s | Rapidez com que o conteúdo é preenchido visualmente. |
+| **Speed Index** | 0,9 s | Rapidez com que o conteúdo é preenchido visualmente. |
 | **Acessibilidade** | 100 | Contraste, rótulos, navegação por teclado, etc. |
 | **Boas práticas** | 100 | HTTPS, erros no console, APIs seguras. |
-| **SEO** | 91 | Meta tags, título, rastreabilidade. |
+| **SEO** | 100 | Meta tags, título, rastreabilidade. |
+
+![Tela do app](web/docs/preview.jpg)
 
 <!-- Adicione aqui o print do Lighthouse da URL publicada: ![Lighthouse](web/docs/lighthouse.png) -->
 
@@ -83,3 +85,4 @@ Relatório completo: [web/docs/lighthouse-report.html](web/docs/lighthouse-repor
 ```n web/   front React (Vite + Tailwind)
  api/   API própria (Express + OpenAI), ver api/README.md
 ```n
+

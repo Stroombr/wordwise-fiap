@@ -1,6 +1,36 @@
 ﻿@import "tailwindcss";
 
-body {
-  @apply bg-slate-950 text-slate-100 antialiased;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+@theme {
+  --font-sans: "Bricolage Grotesque", system-ui, sans-serif;
+  --color-fundo: #111113;
+  --color-grafite: #1c1c20;
+  --color-rosa: #ed145b;
+  --color-erro: #ff6b6b;
 }
+
+body {
+  background: var(--color-fundo);
+  color: #fff;
+  font-family: var(--font-sans);
+}
+
+/* A palavra grande ocupa o painel inteiro, então o tamanho acompanha a tela */
+.palavra-grande {
+  font-size: clamp(3.25rem, 11vw, 8.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* Animação só quando a pessoa troca de palavra */
+@keyframes entra {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.troca-palavra { animation: entra 0.25s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .troca-palavra { animation: none; }
+}
+
