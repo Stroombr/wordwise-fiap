@@ -75,7 +75,7 @@ Relatório completo: [web/docs/lighthouse-report.html](web/docs/lighthouse-repor
 | **Boas práticas** | 100 | HTTPS, erros no console, APIs seguras. |
 | **SEO** | 100 | Meta tags, título, rastreabilidade. |
 
-![Tela do app](web/docs/preview.png)
+![WordWise no celular e no notebook](web/docs/mockup.png)
 
 
 ## Estrutura do repositório

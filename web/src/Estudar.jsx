@@ -14,7 +14,7 @@ export default function Estudar({ palavras, situacao, mensagemErro, aoRecarregar
   const atual = visiveis.find((p) => p.word === escolhida) ?? visiveis[0]
 
   return (
-    <div className="grid gap-6 md:grid-cols-[18rem_1fr]">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-[18rem_minmax(0,1fr)]">
       <div>
         <input
           type="search"
