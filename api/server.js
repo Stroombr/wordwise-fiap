@@ -6,8 +6,18 @@ import OpenAI from 'openai'
 
 const app = express()
 const port = process.env.PORT || 3000
-const model = process.env.OPENAI_MODEL || 'gpt-4o-mini'
-const client = process.env.OPENAI_API_KEY ? new OpenAI({ apiKey: process.env.OPENAI_API_KEY }) : null
+
+// Usa o Groq (gratuito) se tiver GROQ_API_KEY; senão tenta a OpenAI; sem nenhuma das duas, devolve a lista de reserva.
+// O Groq tem a mesma interface da OpenAI, então só muda o endereço e o modelo.
+let client = null
+let model = ''
+if (process.env.GROQ_API_KEY) {
+  client = new OpenAI({ apiKey: process.env.GROQ_API_KEY, baseURL: 'https://api.groq.com/openai/v1' })
+  model = process.env.GROQ_MODEL || 'llama-3.3-70b-versatile'
+} else if (process.env.OPENAI_API_KEY) {
+  client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
+  model = process.env.OPENAI_MODEL || 'gpt-4o-mini'
+}
 
 app.set('trust proxy', 1)
 app.use(cors({ origin: process.env.CORS_ORIGIN || '*' }))

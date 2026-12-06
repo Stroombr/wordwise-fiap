@@ -9,12 +9,12 @@ API de palavras em inglês (Express + OpenAI) consumida pelo front WordWise.
 ## Executar
 ```bash
 npm install
-cp .env.example .env   # preencha OPENAI_API_KEY
+cp .env.example .env   # preencha GROQ_API_KEY (gratuita) ou OPENAI_API_KEY
 npm run dev            # http://localhost:3000
 ```
-Sem `OPENAI_API_KEY`, ou se a OpenAI falhar, `/ask` devolve uma lista de reserva.
+Usa o Groq (`GROQ_API_KEY`) ou a OpenAI (`OPENAI_API_KEY`). Sem nenhuma chave, ou se o provedor falhar, `/ask` devolve uma lista de reserva.
 
 ## Deploy na Vercel
-Projeto com Root Directory `api`. O `server.js` exporta o app Express. Variáveis: `OPENAI_API_KEY`, `OPENAI_MODEL` (opcional), `CORS_ORIGIN`.
+Projeto com Root Directory `api`. O `server.js` exporta o app Express. Variáveis: `GROQ_API_KEY` (ou `OPENAI_API_KEY`), `CORS_ORIGIN`.
 
 - URL pública: https://wordwise-api-chi.vercel.app/ask

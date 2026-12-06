@@ -57,7 +57,7 @@ Build de produção: `npm run build` (saída em `dist/`) e `npm run preview`.
 4. Em *Environment Variables*, defina `VITE_API_URL` com a URL da sua API.
 5. Deploy. Cada push na branch principal publica uma nova versão.
 
-**API (Vercel)**: crie outro projeto com *Root Directory* = `api` (o `server.js` exporta o app Express) e as variáveis `OPENAI_API_KEY`, `OPENAI_MODEL` e `CORS_ORIGIN`. Também roda no Render (Start `npm start`). Sem chave da OpenAI a API devolve palavras de reserva.
+**API (Vercel)**: crie outro projeto com *Root Directory* = `api` (o `server.js` exporta o app Express) e as variáveis `GROQ_API_KEY` (ou `OPENAI_API_KEY`) e `CORS_ORIGIN`. Também roda no Render (Start `npm start`). Sem chave, a API devolve palavras de reserva.
 
 ## Web Vitals (Lighthouse)
 
@@ -81,6 +81,6 @@ Relatório completo: [web/docs/lighthouse-report.html](web/docs/lighthouse-repor
 ## Estrutura do repositório
 
 ```n web/   front React (Vite + Tailwind)
- api/   API própria (Express + OpenAI), ver api/README.md
+ api/   API própria (Express + Groq/OpenAI), ver api/README.md
 ```n
 
