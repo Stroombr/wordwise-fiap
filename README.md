@@ -2,7 +2,7 @@
 
 Aplicação web que consome um BFF (Node.js + OpenAI) e exibe palavras em inglês com explicação em português e um exemplo de uso, para ajudar a ampliar o vocabulário. Trabalho da disciplina **Front-end Engineering (FIAP)**.
 
-- **Site (deploy):** `<URL do site na Vercel/Netlify>`
+- **Site (deploy):** https://wordwise-fiap.vercel.app
 - **API própria (deploy):** `<URL da API no Render>` · repositório: `<URL do repositório da API>`
 - **API da aula:** https://one1aojr-bff.onrender.com/ask
 
