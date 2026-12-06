@@ -128,7 +128,7 @@ export default function App() {
       </main>
 
       <footer className="border-t border-white/15 py-6 text-sm text-white/60">
-        <p>Projeto de Front-end Engineering, FIAP, turma 11AOJR. As palavras vêm de uma API que usa a OpenAI.</p>
+        <p>Projeto de Front-end Engineering, FIAP, turma 11AOJR. As palavras são geradas por inteligência artificial.</p>
         <p className="mt-1">{INTEGRANTES.join(', ')}.</p>
       </footer>
     </div>
