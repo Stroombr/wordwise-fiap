@@ -1,7 +1,7 @@
 ﻿@import "tailwindcss";
 
 @theme {
-  --font-sans: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Bricolage Grotesque Variable", system-ui, sans-serif;
   --color-fundo: #111113;
   --color-grafite: #1c1c20;
   --color-rosa: #ed145b;
@@ -21,6 +21,14 @@ body {
   letter-spacing: -0.03em;
   font-weight: 800;
   overflow-wrap: anywhere;
+}
+
+/* Título do topo: grande, mas sem estourar no celular */
+.titulo-hero {
+  font-size: clamp(2.5rem, 7vw, 5.25rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-weight: 800;
 }
 
 /* Animação só quando a pessoa troca de palavra */

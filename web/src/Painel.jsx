@@ -1,38 +1,44 @@
-﻿// Lê a palavra em voz alta usando o recurso do próprio navegador
-function ouvir(texto) {
-  if (!('speechSynthesis' in window)) return
-  window.speechSynthesis.cancel()
-  const fala = new SpeechSynthesisUtterance(texto)
-  fala.lang = 'en-US'
-  fala.rate = 0.9
-  window.speechSynthesis.speak(fala)
-}
+import { ouvir } from './voz.js'
 
-// Deixa a palavra marcada dentro da frase de exemplo, quando ela aparece igualzinha
+// Marca a palavra dentro da frase de exemplo, quando ela aparece igualzinha
 function fraseComDestaque(frase, palavra) {
-  const partes = frase.split(new RegExp('(' + palavra.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'i'))
-  return partes.map((parte, i) =>
+  const regex = new RegExp('(' + palavra.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'i')
+  return frase.split(regex).map((parte, i) =>
     parte.toLowerCase() === palavra.toLowerCase() ? (
-      <mark key={i} className="bg-transparent font-bold text-black underline decoration-rosa decoration-4 underline-offset-4">{parte}</mark>
+      <mark key={i} className="bg-transparent font-bold text-black underline decoration-rosa decoration-4 underline-offset-4">
+        {parte}
+      </mark>
     ) : (
       parte
     ),
   )
 }
 
-export default function Painel({ palavra }) {
+export default function Painel({ palavra, salva, aoAlternarSalva }) {
   return (
-    // key faz a animação rodar de novo a cada palavra nova
+    // O key faz a animação rodar de novo a cada palavra nova
     <article key={palavra.word} className="troca-palavra border-t-[10px] border-l-[10px] border-rosa bg-grafite text-white">
       <div className="p-6 sm:p-10">
         <p className="palavra-grande">{palavra.word}</p>
 
-        <button
-          onClick={() => ouvir(palavra.word)}
-          className="mt-6 border-2 border-rosa px-4 py-2 font-semibold hover:bg-rosa hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-        >
-          Ouvir pronúncia
-        </button>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <button
+            onClick={() => ouvir(palavra.word)}
+            className="border-2 border-rosa px-4 py-2 font-semibold hover:bg-rosa hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            Ouvir pronúncia
+          </button>
+          <button
+            onClick={() => aoAlternarSalva(palavra)}
+            aria-pressed={salva}
+            className={
+              'border-2 px-4 py-2 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ' +
+              (salva ? 'border-rosa bg-rosa text-black' : 'border-white/40 hover:border-white')
+            }
+          >
+            {salva ? 'Salva' : 'Salvar para revisar'}
+          </button>
+        </div>
 
         <p className="mt-6 max-w-prose text-xl leading-snug sm:text-2xl">{palavra.description}</p>
       </div>
@@ -44,4 +50,3 @@ export default function Painel({ palavra }) {
     </article>
   )
 }
-

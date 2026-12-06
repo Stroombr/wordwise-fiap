@@ -49,4 +49,9 @@ app.get('/ask', async (_req, res) => {
   }
 })
 
-app.listen(port, () => console.log(`words-api na porta ${port}`))
+// Na Vercel o app é exportado; localmente a gente sobe o servidor
+if (!process.env.VERCEL) {
+  app.listen(port, () => console.log(`words-api na porta ${port}`))
+}
+
+export default app

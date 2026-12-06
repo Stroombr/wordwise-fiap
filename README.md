@@ -3,7 +3,7 @@
 Aplicação web que consome um BFF (Node.js + OpenAI) e exibe palavras em inglês com explicação em português e um exemplo de uso, para ajudar a ampliar o vocabulário. Trabalho da disciplina **Front-end Engineering (FIAP)**.
 
 - **Site (deploy):** https://wordwise-fiap.vercel.app
-- **API própria (deploy):** `<URL da API no Render>` · repositório: `<URL do repositório da API>`
+- **API própria (deploy):** https://wordwise-api-chi.vercel.app/ask · código na pasta [`api/`](api) deste mesmo repositório
 - **API da aula:** https://one1aojr-bff.onrender.com/ask
 
 ## Integrantes
@@ -18,16 +18,15 @@ Turma **11AOJR**
 
 ## Funcionalidades
 
-- Lista de cards com palavra, significado e exemplo.
-- Botão **Ouvir** com a pronúncia (Web Speech API do navegador).
-- Busca instantânea por palavra, significado ou exemplo.
-- Botão **Novas palavras** para pedir um novo lote à API.
-- Estados de carregamento (skeleton), erro com "Tentar novamente" e resultado vazio.
-- Layout responsivo e acessível (rótulos ARIA, foco visível, contraste).
+- **Estudar:** lista de palavras e um painel grande com significado, exemplo de uso (com a palavra destacada) e botão de pronúncia (Web Speech API).
+- **Quiz:** completar a frase escolhendo a palavra certa entre as do lote atual, com placar.
+- **Salvas:** guarde palavras para revisar. Salvas, placar e o último lote ficam no `localStorage`, então o site abre já com conteúdo.
+- Busca instantânea, botão **Novas palavras**, estados de carregamento, erro e vazio.
+- Layout responsivo, foco visível, contraste AA e `prefers-reduced-motion` respeitado. Cores inspiradas na identidade da FIAP.
 
 ## Stack
 
-React 19 · Vite · Tailwind CSS 4 · Fetch API. A API própria usa Node.js, Express, OpenAI, CORS e express-rate-limit.
+React 19 · Vite · Tailwind CSS 4 · Fetch API · fonte Bricolage Grotesque (self-hosted). A API própria usa Node.js, Express, OpenAI, CORS e express-rate-limit.
 
 ## Como executar
 
@@ -58,27 +57,26 @@ Build de produção: `npm run build` (saída em `dist/`) e `npm run preview`.
 4. Em *Environment Variables*, defina `VITE_API_URL` com a URL da sua API.
 5. Deploy. Cada push na branch principal publica uma nova versão.
 
-**API (Render)**: *Root Directory* = `api`; crie um *Web Service* a partir do repositório da API, Build `npm install`, Start `npm start`, e as variáveis `OPENAI_API_KEY`, `OPENAI_MODEL` e `CORS_ORIGIN`. Sem chave da OpenAI a API devolve palavras de reserva.
+**API (Vercel)**: crie outro projeto com *Root Directory* = `api` (o `server.js` exporta o app Express) e as variáveis `OPENAI_API_KEY`, `OPENAI_MODEL` e `CORS_ORIGIN`. Também roda no Render (Start `npm start`). Sem chave da OpenAI a API devolve palavras de reserva.
 
 ## Web Vitals (Lighthouse)
 
-Relatório completo: [web/docs/lighthouse-report.html](web/docs/lighthouse-report.html). Medição feita no build de produção local (preset desktop); refaça na URL publicada e substitua o print abaixo.
+Relatório completo: [web/docs/lighthouse-report.html](web/docs/lighthouse-report.html). Medido em https://wordwise-fiap.vercel.app com o preset desktop.
 
 | Métrica | Resultado | O que significa |
 |---|---|---|
-| **Performance** | 82 | Nota geral de velocidade de carregamento e resposta. |
-| **FCP** – First Contentful Paint | 0,5 s | Tempo até o primeiro texto ou imagem aparecer. |
-| **LCP** – Largest Contentful Paint | 3,2 s | Tempo até o maior elemento visível carregar (aqui, a palavra grande, que depende da resposta da API). Bom: ≤ 2,5 s. |
+| **Performance** | 100 | Nota geral de velocidade de carregamento e resposta. |
+| **FCP** – First Contentful Paint | 0,6 s | Tempo até o primeiro texto ou imagem aparecer. |
+| **LCP** – Largest Contentful Paint | 0,6 s | Tempo até o maior elemento visível carregar. Bom: ≤ 2,5 s. |
 | **TBT** – Total Blocking Time | 0 ms | Quanto tempo o JavaScript travou a página; indica a responsividade (substitui o FID em laboratório). |
-| **CLS** – Cumulative Layout Shift | 0 | Quanto o layout "pula" durante o carregamento. Bom: ≤ 0,1. |
+| **CLS**| 0,009 | Quanto o layout "pula" durante o carregamento. Bom: ≤ 0,1. |
 | **Speed Index** | 0,9 s | Rapidez com que o conteúdo é preenchido visualmente. |
 | **Acessibilidade** | 100 | Contraste, rótulos, navegação por teclado, etc. |
 | **Boas práticas** | 100 | HTTPS, erros no console, APIs seguras. |
 | **SEO** | 100 | Meta tags, título, rastreabilidade. |
 
-![Tela do app](web/docs/preview.jpg)
+![Tela do app](web/docs/preview.png)
 
-<!-- Adicione aqui o print do Lighthouse da URL publicada: ![Lighthouse](web/docs/lighthouse.png) -->
 
 ## Estrutura do repositório
 

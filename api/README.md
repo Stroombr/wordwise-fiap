@@ -14,7 +14,7 @@ npm run dev            # http://localhost:3000
 ```
 Sem `OPENAI_API_KEY`, ou se a OpenAI falhar, `/ask` devolve uma lista de reserva.
 
-## Deploy no Render
-Web Service · Build: `npm install` · Start: `npm start` · variáveis: `OPENAI_API_KEY`, `OPENAI_MODEL` (opcional), `CORS_ORIGIN`.
+## Deploy na Vercel
+Projeto com Root Directory `api`. O `server.js` exporta o app Express. Variáveis: `OPENAI_API_KEY`, `OPENAI_MODEL` (opcional), `CORS_ORIGIN`.
 
-- URL pública: `<URL no Render>`
+- URL pública: https://wordwise-api-chi.vercel.app/ask
